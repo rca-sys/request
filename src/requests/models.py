@@ -599,9 +599,8 @@ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):
                 body = body.encode("utf-8")
 
         # data that proxies attributes to underlying objects needs hasattr
-        if isinstance(data, Iterable) and not isinstance(
-            data, (str, bytes, list, tuple, Mapping)
-        ):
+        is_iterable = isinstance(data, Iterable) or hasattr(data, "__iter__")
+        if is_iterable and not isinstance(data, (str, bytes, list, tuple, Mapping)):
             try:
                 length = super_len(data)
             except (TypeError, AttributeError, UnsupportedOperation):
