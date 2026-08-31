@@ -32,8 +32,8 @@ def clean_proxy_environ(monkeypatch):
 
 
 @pytest.fixture
-def httpbin(httpbin):
-    return prepare_url(httpbin)
+def httpbin(request):
+    return prepare_url(request)
 
 
 @pytest.fixture
